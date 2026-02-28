@@ -1,0 +1,29 @@
+[project]
+name = "decman-alpine"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+  "decman @ git+https://github.com/kiviktnm/decman.git",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-mock>=3.15.1",
+]
+
+[project.entry-points."decman.plugins"]
+apk = "decman.plugins.apk:Apk"
+openrc = "decman.plugins.openrc:OpenRC"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+include = ["decman.plugins*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
